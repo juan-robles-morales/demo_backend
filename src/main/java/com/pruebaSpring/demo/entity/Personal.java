@@ -1,0 +1,29 @@
+package com.pruebaSpring.demo.entity;
+
+import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.Setter;
+import lombok.ToString;
+
+import java.util.ArrayList;
+import java.util.List;
+
+@Entity
+@Getter
+@Setter
+@ToString
+public class Personal {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private int idPersonal;
+    private String nombres;
+    private String apellidos;
+
+    @OneToOne
+    @JoinColumn(unique = true)
+    @Enumerated(EnumType.STRING)
+    private Usuario usuario;
+
+    @OneToMany(mappedBy = "usuario", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<ProyectoPersonal> asignaciones = new ArrayList<>();
+}
