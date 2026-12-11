@@ -21,6 +21,7 @@ public class Personal {
     private String cedula;
     private String nombres;
     private String apellidos;
+    private Boolean isCoordinador;
 
     @OneToOne
     @JoinColumn(unique = true)

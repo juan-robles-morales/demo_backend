@@ -1,9 +1,13 @@
 package com.pruebaSpring.demo.controller;
 
+import com.pruebaSpring.demo.dto.PersonalDTO;
 import com.pruebaSpring.demo.dto.UsuarioDTO;
 import com.pruebaSpring.demo.entity.Usuario;
+import com.pruebaSpring.demo.repository.PersonalRepository;
 import com.pruebaSpring.demo.repository.UserRepository;
+import com.pruebaSpring.demo.services.UsuarioService;
 import com.pruebaSpring.demo.services.JwtService;
+import com.pruebaSpring.demo.services.PersonalService;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseCookie;
@@ -11,14 +15,18 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RestController;
 
 import java.time.Duration;
 import java.util.Map;
 
+@RestController
 public class AuthController {
     private final UserRepository users;
     private final PasswordEncoder encoder;
     private final JwtService jwt;
+    private UsuarioService usuarioService;
+    private PersonalService personalService;
 
     public AuthController(UserRepository users, PasswordEncoder encoder, JwtService jwt) {
         this.users = users;
@@ -28,15 +36,12 @@ public class AuthController {
 
     @PostMapping("/auth/register")
     public ResponseEntity<?> register(@RequestBody UsuarioDTO c) {
-        if (users.findByUsername(c.username()).isPresent()) {
-            return ResponseEntity.status(HttpStatus.CONFLICT).body(Map.of("error", "usuario ya existe"));
-        }
-        Usuario u = new Usuario();
-        u.setUsername(c.username());
-        u.setPassword(encoder.encode(c.password()));
-        users.save(u);
+
+        usuarioService.registrar(c);
+        personalService.registrar(new PersonalDTO(c.nombres(),c.apellidos(), c.cedula(),false));
+
         return ResponseEntity.status(HttpStatus.CREATED)
-                .body(Map.of("id", u.getIdUsuario(), "username", u.getUsername()));
+                .body("Usuario creado exitosamente");
     }
 
     @PostMapping("/auth/login")

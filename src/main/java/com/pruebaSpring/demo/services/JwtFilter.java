@@ -43,6 +43,7 @@ public class JwtFilter extends OncePerRequestFilter {
                         new UsernamePasswordAuthenticationToken(username, null, List.of()));
             } catch (Exception ignored) {
                 // token invalido: queda sin autenticar -> 403
+                System.out.println("token invalido");
             }
         }
         chain.doFilter(req, res);

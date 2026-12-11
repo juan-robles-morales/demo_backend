@@ -8,7 +8,12 @@ public record UsuarioDTO(
         @NotBlank(message = "El usuario obligatorios")
         @Size(max = 100)
         String username,
+
         @NotBlank(message = "La contrasenia es obligatorio")
         @Size(max = 100)
-        String password
+        String password,
+
+        String nombres,
+        String apellidos,
+        String cedula
 ) {}

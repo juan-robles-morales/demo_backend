@@ -9,5 +9,10 @@ public record PersonalDTO (
         String nombres,
         @NotBlank(message = "Los apellidos son obligatorios")
         @Size(max = 100)
-        String apellidos
+        String apellidos,
+        @NotBlank(message = "Los apellidos son obligatorios")
+        @Size(min = 10,max = 10, message ="la cedula debe ser 10 digitos")
+        String cedula,
+
+        boolean isCoordinador
 ){}
