@@ -16,6 +16,9 @@ public class Personal {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int idPersonal;
+
+    @Column(unique = true)
+    private String cedula;
     private String nombres;
     private String apellidos;
 
@@ -24,6 +27,6 @@ public class Personal {
     @Enumerated(EnumType.STRING)
     private Usuario usuario;
 
-    @OneToMany(mappedBy = "usuario", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy = "personal", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<ProyectoPersonal> asignaciones = new ArrayList<>();
 }

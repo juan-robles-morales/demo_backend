@@ -13,7 +13,9 @@ public class Usuario {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int idUsuario;
+    @Column(unique=true , nullable = false)
     private String username;
+    @Column(nullable = false)
     private String password;
     private Rol Rol;
 }

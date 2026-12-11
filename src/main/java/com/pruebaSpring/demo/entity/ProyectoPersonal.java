@@ -27,7 +27,7 @@ public class ProyectoPersonal {
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "idPersonal", nullable = false)
-    private Usuario usuario;
+    private Personal personal;
 
     @Column(name = "fecha_asignacion", nullable = false)
     private LocalDate fechaAsignacion;
