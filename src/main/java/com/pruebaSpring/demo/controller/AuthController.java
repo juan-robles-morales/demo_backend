@@ -25,13 +25,15 @@ public class AuthController {
     private final UserRepository users;
     private final PasswordEncoder encoder;
     private final JwtService jwt;
-    private UsuarioService usuarioService;
-    private PersonalService personalService;
+    private final UsuarioService usuarioService;
+    private final PersonalService personalService;
 
-    public AuthController(UserRepository users, PasswordEncoder encoder, JwtService jwt) {
+    public AuthController(UserRepository users, PasswordEncoder encoder, JwtService jwt, UsuarioService usuarioService, PersonalService personalService) {
         this.users = users;
         this.encoder = encoder;
         this.jwt = jwt;
+        this.usuarioService = usuarioService;
+        this.personalService = personalService;
     }
 
     @PostMapping("/auth/register")
